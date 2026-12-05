@@ -28,18 +28,18 @@ public class GestioReservesHotel {
     static Scanner sc = new Scanner(System.in);
     static HashMap<String, Integer> preusHabitacions = new HashMap<>();
     static HashMap<String, Integer> preusServeis = new HashMap<>();
-    static ArrayList<Integer> llistaServeis = new ArrayList<>();
     static float preuTotal = 0;
 
     // - Disponibilitat per tipus d'habitació
     // - Reserves (clau = codi de reserva de 3 dígits)
 
     public static void main(String[] args) {
-
-        int opcio;
         // TODO: bucle amb el menú de 6 opcions fins que l'usuari triï 6 (Sortir)
         // TODO: implementa el menú i la resta de funcionalitats
-        inicialitzarPreus();        
+
+        int opcio;
+        inicialitzarPreus();
+
         do {
 
             mostrarMenu(); // Llamada al menu principal(vacio solo muestra)
@@ -48,7 +48,7 @@ public class GestioReservesHotel {
 
             gestionarOpcio(opcio); // Llamada al switch de opciones con el valor esperado.
 
-        } while (opcio != 6);
+        } while (opcio != 0);
 
     }
 
@@ -58,7 +58,7 @@ public class GestioReservesHotel {
 
         // - Preus habitacions: Estàndard 50€, Suite 100€, Deluxe 150€
 
-        preusHabitacions.put("Estandard", 50);
+        preusHabitacions.put("Estandar", 50);
         preusHabitacions.put("Suite", 100);
         preusHabitacions.put("Deluxe", 150);
 
@@ -78,13 +78,16 @@ public class GestioReservesHotel {
         System.out.println("3. Consutar disponibilitat");
         System.out.println("4. Consultar dades d'una reserva");
         System.out.println("5. Consultar reserves per tipus");
-        System.out.println("6. Sortir");
+        System.out.println("0. Sortir");
         System.out.print("Selecciona una opció:    ");
     }
 
     public static void gestionarOpcio(int opcio) {
 
         switch (opcio) {
+            case 0:
+                System.out.println("Sortint del programa... Adeu!");
+                break;
             case 1:
                 reservarHabitacio();
                 break;
@@ -100,9 +103,6 @@ public class GestioReservesHotel {
             case 5:
                 // obtindreReservaPerTipus();
                 break;
-            case 6:
-                System.out.println("Sortint del programa... Adeu!");
-                break;
             default:
                 // Todo lo que sean entradas erroneas aqui
                 break;
@@ -113,35 +113,60 @@ public class GestioReservesHotel {
     // reservarHabitacio(),
     public static void reservarHabitacio() {
         int opcioHabitacio;
-        do {
-            System.out.println("1 = Estandar + 50€");
-            System.out.println("2 = Suite    + 100€");
-            System.out.println("3 = Deluxe   + 150€");
-            System.out.println("0 = Sortir");
-            System.out.print("Introdueix elecció:   ");
-            opcioHabitacio = sc.nextInt();
-            sc.nextLine();
+        System.out.println("1 = Estandar + 50€");
+        System.out.println("2 = Suite    + 100€");
+        System.out.println("3 = Deluxe   + 150€");
+        System.out.println("0 = Sortir");
+        System.out.print("Introdueix elecció:   ");
+        opcioHabitacio = sc.nextInt();
+        sc.nextLine();
 
-            switch (opcioHabitacio) {
-                case 0:
-                    break;
-                case 1:
-                    preuTotal += preusHabitacions.get("Estandar");
-                    serveis();
-                    break;
-                case 2:
-                    preuTotal += preusHabitacions.get("Suite");
-                    serveis();
-                    break;
-                case 3:
-                    preuTotal += preusHabitacions.get("Deluxe");
-                    serveis();
-                    break;
-            }
-        } while (opcioHabitacio != 0);
+        switch (opcioHabitacio) {
+            case 0:
+                break;
+            case 1:
+                preuTotal += preusHabitacions.get("Estandar");
+                serveis();
+                break;
+            case 2:
+                preuTotal += preusHabitacions.get("Suite");
+                serveis();
+                break;
+            case 3:
+                preuTotal += preusHabitacions.get("Deluxe");
+                serveis();
+                break;
+        }
+        // do {
+        // System.out.println("1 = Estandar + 50€");
+        // System.out.println("2 = Suite + 100€");
+        // System.out.println("3 = Deluxe + 150€");
+        // System.out.println("0 = Sortir");
+        // System.out.print("Introdueix elecció: ");
+        // opcioHabitacio = sc.nextInt();
+        // sc.nextLine();
+
+        // switch (opcioHabitacio) {
+        // case 0:
+        // break;
+        // case 1:
+        // preuTotal += preusHabitacions.get("Estandar");
+        // serveis();
+        // break;
+        // case 2:
+        // preuTotal += preusHabitacions.get("Suite");
+        // serveis();
+        // break;
+        // case 3:
+        // preuTotal += preusHabitacions.get("Deluxe");
+        // serveis();
+        // break;
+        // }
+        // } while (opcioHabitacio != 0);
     }
 
     public static void serveis() {
+        ArrayList<Integer> llistaServeis = new ArrayList<>();
         String afegirServei = "";
 
         do {
@@ -169,6 +194,28 @@ public class GestioReservesHotel {
                         break;
                     }
                     llistaServeis.add(eleccioServei);
+                    break;
+                case 2:
+                    if (llistaServeis.contains(eleccioServei)) {
+                        System.out.println("Servei duplicat, torni a triar");
+                        break;
+                    }
+                    llistaServeis.add(eleccioServei);
+                    break;
+                case 3:
+                    if (llistaServeis.contains(eleccioServei)) {
+                        System.out.println("Servei duplicat, torni a triar");
+                        break;
+                    }
+                    llistaServeis.add(eleccioServei);
+                    break;
+                case 4:
+                    if (llistaServeis.contains(eleccioServei)) {
+                        System.out.println("Servei duplicat, torni a triar");
+                        break;
+                    }
+                    llistaServeis.add(eleccioServei);
+                    break;
             }
         } while (!afegirServei.equalsIgnoreCase("n")); // Falta cerrar el while(...) y la llave de serveis()
     }
