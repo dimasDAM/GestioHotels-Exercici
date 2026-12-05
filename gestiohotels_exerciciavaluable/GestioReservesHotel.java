@@ -17,12 +17,13 @@ import java.util.ArrayList;
 public class GestioReservesHotel {
 
     // Constants del sistema
-    final int IVA = 21;
+    static final int IVA = 21;
 
     // TODO: estructures de dades (HashMap, ArrayList...) per a
 
-    // Iniciamos todas las variables GLOBALES para que se acceda desdes todos los
-    // metodos
+    // Iniciamos todas las variables GLOBALES(static) para que se acceda desdes
+    // todos los metodos.
+
     static Scanner sc = new Scanner(System.in);
     static HashMap<String, Integer> preusHabitacions = new HashMap<>();
     static HashMap<String, Integer> preusServeis = new HashMap<>();
@@ -41,25 +42,22 @@ public class GestioReservesHotel {
         // TODO: implementa el menú i la resta de funcionalitats
 
         // INICIAMOS VARIABLES
-        int opcio;
 
-        inicialitzarPreus();
+        inicialitzarPreus(); // Llamada a funcion donde iniciamos los precios
+        int opcio;
 
         do {
 
-            mostrarMenu(); // Llamada al menu principal(vacio solo muestra)
-            opcio = sc.nextInt();
-            sc.nextLine();
+            opcio = mostrarMenu();// Llamada al menu principal para recuperar respuesta desde el metodo y usarla
+                                  // en main.
 
             gestionarOpcio(opcio); // Llamada al switch de opciones con el valor esperado.
 
             System.out.println(preuTotal);
 
-        } while (opcio != 0);
+        } while (opcio != 6);
 
     }
-
-    // TODO: implementa, com a mínim, aquestes funcions:
 
     public static void inicialitzarPreus() {
 
@@ -77,7 +75,7 @@ public class GestioReservesHotel {
         preusServeis.put("Piscina", 25);
     }
 
-    public static void mostrarMenu() {
+    public static int mostrarMenu() {
 
         System.out.println("==== Gestió de Reserves d'Hotel ====");
         System.out.println("1. Reservar una habitació");
@@ -85,16 +83,17 @@ public class GestioReservesHotel {
         System.out.println("3. Consutar disponibilitat");
         System.out.println("4. Consultar dades d'una reserva");
         System.out.println("5. Consultar reserves per tipus");
-        System.out.println("0. Sortir");
+        System.out.println("6. Sortir");
         System.out.print("Selecciona una opció:    ");
+        int respostaMenu = sc.nextInt();
+        sc.nextLine();
+
+        return respostaMenu;
     }
 
     public static void gestionarOpcio(int opcio) {
 
         switch (opcio) {
-            case 0:
-                System.out.println("Sortint del programa... Adeu!");
-                break;
             case 1:
                 reservarHabitacio();
                 break;
@@ -109,6 +108,9 @@ public class GestioReservesHotel {
                 break;
             case 5:
                 // obtindreReservaPerTipus();
+                break;
+            case 6:
+                System.out.println("Sortint del programa... Adeu!");
                 break;
             default:
                 // Todo lo que sean entradas erroneas aqui
@@ -253,6 +255,9 @@ public class GestioReservesHotel {
             }
         } while (!afegirServei.equalsIgnoreCase("n"));
     }
+
+    // TODO: implementa, com a mínim, aquestes funcions:
+
     // alliberarHabitacio(),
     // consultarDisponibilitat(),
     // obtindreReserva(),
