@@ -2,7 +2,6 @@ package gestiohotels_exerciciavaluable;
 
 import java.util.HashMap;
 import java.util.Scanner;
-import java.nio.channels.Pipe.SourceChannel;
 import java.util.ArrayList;
 
 /**
@@ -30,10 +29,10 @@ public class GestioReservesHotel {
     // todos los metodos.
 
     static Scanner sc = new Scanner(System.in);
-    static HashMap<String, Float> preusHabitacions = new HashMap<>();
-    static HashMap<String, Float> preusServeis = new HashMap<>();
-    static HashMap<String, Integer> disponibilitatHabitacions = new HashMap<>();
-    static HashMap<Integer, ArrayList<String>> datosReserva = new HashMap<>();// Codi -
+    static HashMap<String, Float> preusHabitacions = new HashMap<>();// tipusHabitacio - Preus
+    static HashMap<String, Float> preusServeis = new HashMap<>();// tipusServeis - Preus
+    static HashMap<String, Integer> disponibilitatHabitacions = new HashMap<>();// tipusHabitacio - Disponibles
+    static HashMap<Integer, ArrayList<String>> datosReserva = new HashMap<>();// Codi - tipus habitacio- Serveis
     static float preuTotal = 0;
 
     // - Inicialitzar disponibilitat per tipus d'habitació
@@ -85,13 +84,13 @@ public class GestioReservesHotel {
     // Menú de 6 opcions fins que l'usuari triï 6 (Sortir)
     static int mostrarMenu() {
 
-        System.out.println("==== Gestió de Reserves d'Hotel ====");
+        System.out.println("\n==== Gestió de Reserves d'Hotel ====\n");
         System.out.println("1. Reservar una habitació");
         System.out.println("2. Alliberar una habitació");
         System.out.println("3. Consutar disponibilitat");
         System.out.println("4. Consultar dades d'una reserva");
         System.out.println("5. Consultar reserves per tipus");
-        System.out.println("6. Sortir");
+        System.out.println("6. Sortir\n");
         System.out.print("Selecciona una opció:    ");
         int respostaMenu = sc.nextInt();
         sc.nextLine();
@@ -108,7 +107,7 @@ public class GestioReservesHotel {
                 // alliberarHabitacio();
                 break;
             case 3:
-                // consultarDisponibilitat();
+                consultarDisponibilitat();
                 break;
             case 4:
                 // obtindreReserva();
@@ -132,11 +131,20 @@ public class GestioReservesHotel {
         int opcioHabitacio;
         preuTotal = 0;
 
-        System.out.println("Tipus d'habitació disponibles:");
-        System.out.println("1- Estandar (" + preusHabitacions.get("Estandar") + "€" + " per nit");
-        System.out.println("2 = Suite    + 100€");
-        System.out.println("3 = Deluxe   + 150€");
-        System.out.println("0 = Sortir");
+        System.out.println("\nTipus d'habitació disponibles:\n");
+        /// Creamos los argumentos de la estructura del formato de salida:
+        /// Alineamos a la izquierda y reservamos 15 caracteres
+        /// Alineamos a derecha 2 caracteres reservados para un entero
+        /// Alineamos a derecha 6 carateres reservados y formateamos dos decimales para
+        /// un float
+        /// Le pasamos las variables.
+        System.out.printf("%-15s (%2d disponibles a %6.2f € per nit)%n",
+                "1 = Estandar", disponibilitatHabitacions.get("Estandar"), preusHabitacions.get("Estandar"));
+        System.out.printf("%-15s (%2d disponibles a %6.2f € per nit)%n",
+                "2 = Suite", disponibilitatHabitacions.get("Suite"), preusHabitacions.get("Suite"));
+        System.out.printf("%-15s (%2d disponibles a %6.2f € per nit)%n",
+                "3 = Deluxe", disponibilitatHabitacions.get("Deluxe"), preusHabitacions.get("Deluxe"));
+        System.out.println("0 = Sortir\n");
         System.out.print("Introdueix elecció:   ");
         opcioHabitacio = sc.nextInt();
         sc.nextLine();
@@ -146,7 +154,8 @@ public class GestioReservesHotel {
             // -Le resto 1 habitacion a la disponibilidad.
             // -Le sumo el precio al total de la reserva
             // -Llamo al menu de Sevicios
-            // -Creo codi de reserva
+            // -Creo codi de reserva y genero codigo
+            // -Mostre resum de la reserva
             case 0:
                 break;
             case 1:
@@ -159,12 +168,12 @@ public class GestioReservesHotel {
                     System.out.println("Reserva feta amb codi: " + codiGenerat);
                     System.out.println("Habitacion tipus:  Estandar");
                     System.out.println("Amb el seguents serveis: ");
-                    for (int i = 1; i < tipusReserva.size(); i++) {
+                    for (int i = 1; i < tipusReserva.size(); i++) { // a partir de 1 son los servicios
                         System.out.println(tipusReserva.get(i));
                     }
                     break;
                 }
-                System.out.println("Habitació no disponible.");
+                System.out.println("Habitació no disponible.\n");
                 break;
             case 2:
                 if (disponibilitatHabitacions.get("Suite") > 0) {
@@ -173,9 +182,15 @@ public class GestioReservesHotel {
                     tipusReserva.add("Suite");
                     afegirServeis(tipusReserva);
                     int codiGenerat = generarCodiReserva(tipusReserva);
+                    System.out.println("Reserva feta amb codi: " + codiGenerat);
+                    System.out.println("Habitacion tipus:  Suite");
+                    System.out.println("Amb el seguents serveis: ");
+                    for (int i = 1; i < tipusReserva.size(); i++) {
+                        System.out.println(tipusReserva.get(i));
+                    }
                     break;
                 }
-                System.out.println("Habitació no disponible.");
+                System.out.println("Habitació no disponible.\n");
                 break;
             case 3:
                 if (disponibilitatHabitacions.get("Deluxe") > 0) {
@@ -184,9 +199,15 @@ public class GestioReservesHotel {
                     tipusReserva.add("Deluxe");
                     afegirServeis(tipusReserva);
                     int codiGenerat = generarCodiReserva(tipusReserva);
+                    System.out.println("Reserva feta amb codi: " + codiGenerat);
+                    System.out.println("Habitacion tipus:  Deluxe");
+                    System.out.println("Amb el seguents serveis: ");
+                    for (int i = 1; i < tipusReserva.size(); i++) {
+                        System.out.println(tipusReserva.get(i));
+                    }
                     break;
                 }
-                System.out.println("Habitació no disponible.");
+                System.out.println("Habitació no disponible.\n");
                 break;
         }
     }
@@ -202,11 +223,11 @@ public class GestioReservesHotel {
             if (afegirServei.equalsIgnoreCase("n")) {
                 break;
             }
-            System.out.println("1: Esmorzar +10€");
+            System.out.println("\n1: Esmorzar +10€");
             System.out.println("2: Gimnas   +15€");
             System.out.println("3: Spa      +20€");
             System.out.println("4: Piscina  +25€");
-            System.out.println("0: Sortir");
+            System.out.println("0: Sortir\n");
             System.out.print("Introdueix elecció:   ");
             int eleccioServei = sc.nextInt();
             sc.nextLine();
@@ -216,7 +237,7 @@ public class GestioReservesHotel {
                     break;
                 case 1:
                     if (tipusReserva.contains("Esmorzar")) {
-                        System.out.println("Servei duplicat, torni a triar");
+                        System.out.println("\nServei duplicat, torni a triar");
                         break;
                     }
                     tipusReserva.add("Esmorzar");
@@ -224,7 +245,7 @@ public class GestioReservesHotel {
                     break;
                 case 2:
                     if (tipusReserva.contains("Gimnas")) {
-                        System.out.println("Servei duplicat, torni a triar");
+                        System.out.println("\nServei duplicat, torni a triar");
                         break;
                     }
                     tipusReserva.add("Gimnas");
@@ -232,7 +253,7 @@ public class GestioReservesHotel {
                     break;
                 case 3:
                     if (tipusReserva.contains("Spa")) {
-                        System.out.println("Servei duplicat, torni a triar");
+                        System.out.println("\nServei duplicat, torni a triar");
                         break;
                     }
                     tipusReserva.add("Spa");
@@ -240,7 +261,7 @@ public class GestioReservesHotel {
                     break;
                 case 4:
                     if (tipusReserva.contains("Piscina")) {
-                        System.out.println("Servei duplicat, torni a triar");
+                        System.out.println("\nServei duplicat, torni a triar");
                         break;
                     }
                     tipusReserva.add("Piscina");
@@ -251,22 +272,88 @@ public class GestioReservesHotel {
     }
 
     // generarCodiReserva()
-    static int generarCodiReserva(ArrayList<String> tipusReserva) {// le pasamos la lista con tipo y servicios para
-                                                                   // añadir codigo
-        // Creo un codigo, lo busco en la lista de reserva
-        // Si existe vuelvo a genera otro codigo y lo añado a reserva.
+    static int generarCodiReserva(ArrayList<String> tipusReserva) {
+        // Pasamos la lista con tipus y servicios para añadir codigo.
+        // Creamos un codigo, buscamos en la lista de reserva
+        // Si existe volvemos a generar otro codigo y lo añado a reserva hasta que no
+        // coincida.
         int codi;
         do {
-            codi = (int) (Math.random() * 900) + 100;// Sumem per
+            codi = (int) (Math.random() * 900) + 100;// Sumem per cumplir 100-999
 
         } while (datosReserva.containsKey(codi));
-        datosReserva.put(codi, tipusReserva); // Le metemos toda la informacion al Hashmap relacionando todos los datos.
+        datosReserva.put(codi, tipusReserva); // Metemos toda la informacion al Hashmap relacionando todos los datos.
         return codi;
     }
 
+    // consultarDisponibilitat()
+    static void consultarDisponibilitat() {
+        // Comprobamos que haya disponibilidad >0 y si la hay mostramos mensaje con
+        // cantidad
+        // Preguntamos si quiere fer reserva para saltar directamente al menu de
+        // reservas.
+        // Si no la hay, mostramos mensaje de NO disponibilidad
+
+        if (disponibilitatHabitacions.get("Estandar") > 0) {
+            System.out.println(
+                    "- Tens disponibles " + disponibilitatHabitacions.get("Estandar") + " habitacions tipus Estandar");
+        } else
+            System.out.println("- No existen habitacions disponibles del tipus Estandar");
+
+        if (disponibilitatHabitacions.get("Suite") > 0) {
+            System.out.println(
+                    "- Tens disponibles " + disponibilitatHabitacions.get("Suite") + " habitacions tipus Suite");
+        } else
+            System.out.println("- No existen habitacions disponibles del tipus  Suite");
+
+        if (disponibilitatHabitacions.get("Deluxe") > 0) {
+            System.out.println(
+                    "- Tens disponibles " + disponibilitatHabitacions.get("Deluxe") + " habitacions tipus Deluxe");
+        } else
+
+            System.out.println("- No existen habitacions disponibles del tipus Deluxe");
+
+        System.out.print("Desitja fer una reserva??(s/n)");
+        String respuesta = sc.nextLine();
+        if (respuesta.equalsIgnoreCase("s")) {
+            reservarHabitacio();
+        } else
+            System.out.println("Sortint al Menu inicial ...\n");
+    }
+
+    static void alliberarHabitacio() {
+
+        int nomReserva;
+
+        System.out.print("Introduixca nombre de reserva: ");
+        nomReserva = sc.nextInt();
+        sc.nextLine();
+
+        if ((datosReserva.containsKey(nomReserva))) {
+            // Accedemos a la info y la almacenos localmente
+            // Accedemos al tipus de habitacion
+            /// Sumamos 1 a la disponibilidad del tipus de habitacion
+            /// Eliminamos la reserva
+            ArrayList<String> infoReserva = datosReserva.get(nomReserva);
+            String tipusHabitacio = infoReserva.get(0);
+            System.out.println("Desitga eliminar la reserva?(s/n)");
+            String respotaBorrado = sc.nextLine();
+            if (respotaBorrado.equalsIgnoreCase("s")) {
+                disponibilitatHabitacions.put(tipusHabitacio, disponibilitatHabitacions.get(tipusHabitacio) + 1);
+                datosReserva.remove(nomReserva);
+                System.out.println("Reserva " + nomReserva + " eliminada");
+            } else if ((respotaBorrado.equalsIgnoreCase("n"))) {
+
+            }
+
+        } else {
+            System.out.println("Reserva no trobada. Torne a intentar-ho.");
+        }
+
+    }
+
     // TODO: implementa, com a mínim, aquestes funcions:
-    // alliberarHabitacio(),
-    // consultarDisponibilitat(),
+
     // obtindreReserva(),
     // obtindreReservaPerTipus(),
     // calcularPreuTotal(),
