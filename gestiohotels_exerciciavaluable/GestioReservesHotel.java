@@ -109,10 +109,10 @@ public class GestioReservesHotel {
                 consultarDisponibilitat();
                 break;
             case 4:
-                // obtindreReserva();
+                obtindreReserva();
                 break;
             case 5:
-                // obtindreReservaPerTipus();
+                obtindreReservaPerTipus();
                 break;
             case 6:
                 System.out.println("Sortint del programa... Adeu!");
@@ -354,6 +354,28 @@ public class GestioReservesHotel {
 
     static void obtindreReserva() {
 
+        int nomReserva;
+        System.out.print("Introduixca nombre de reserva (0 per sortir): ");
+        nomReserva = sc.nextInt();
+        sc.nextLine();
+
+        if (nomReserva == 0) {
+            return;
+        }
+        if ((datosReserva.containsKey(nomReserva))) {
+            ArrayList<String> infoReserva = datosReserva.get(nomReserva);
+            String tipusHabitacio = infoReserva.get(0);
+
+            System.out.printf("%-26s %d%n", "Codi de reserva:  ", nomReserva);
+            System.out.printf("%-26s %s%n", "Tipus d'habitacio:  ", tipusHabitacio);
+            System.out.println("Amb el seguents serveis: ");
+            for (int i = 1; i < infoReserva.size(); i++) {
+                System.out.println(infoReserva.get(i));
+            }
+            System.out.printf("%-26s %.2f€%n", "Preu total:", calcularPreuTotal(infoReserva));
+        } else {
+            System.out.println("Codi de reserva no trobat.");
+        }
     }
 
     static void obtindreReservaPerTipus() {
