@@ -281,13 +281,13 @@ public class GestioReservesHotel {
         return codi; //
     }
 
-    // Opció 3 — Consultar disponibilitat
-    // Mostra per a cada tipus quantes habitacions hi ha lliures i quantes ocupades
-    // (per exemple: Estàndard: 29
-    // lliures, 1 ocupades ).
-    // 0= Sortir
-
     static void consultarDisponibilitat() {
+        // Opció 3 — Consultar disponibilitat
+        // Mostra per a cada tipus quantes habitacions hi ha lliures i quantes ocupades
+        // (per exemple: Estàndard: 29
+        // lliures, 1 ocupades ).
+        // 0= Sortir
+
         // Calculamos ocupadas
         int ocupadesEstandar = ESTANDAR - disponibilitatHabitacions.get("Estandar");
         int ocupadesSuite = SUITE - disponibilitatHabitacions.get("Suite");
@@ -320,12 +320,11 @@ public class GestioReservesHotel {
             System.out.println("- No existen habitacions disponibles del tipus Deluxe");
     }
 
-    // Demana el codi de reserva. Si existeix, elimina la reserva, torna a sumar 1 a
-    // la disponibilitat del seu tipus i
-    // mostra alliberada . Si no existeix: Codi de reserva no trobat.
-    // 0 = Sortir.
-
     static void alliberarHabitacio() {
+        // Demana el codi de reserva. Si existeix, elimina la reserva, torna a sumar 1 a
+        // la disponibilitat del seu tipus i
+        // mostra alliberada . Si no existeix: Codi de reserva no trobat.
+        // 0 = Sortir.
 
         int nomReserva;
         System.out.print("Introduixca nombre de reserva (0 per sortir): ");
@@ -353,6 +352,11 @@ public class GestioReservesHotel {
     }
 
     static void obtindreReserva() {
+        // Opció 4 — Consultar dades d'una reserva
+        // Demana el codi i mostra el codi, el tipus d'habitació, el preu total i la
+        // llista de serveis. Si no existeix: Codi de
+        // reserva no trobat.
+        // 0 = Sortir
 
         int nomReserva;
         System.out.print("Introduixca nombre de reserva (0 per sortir): ");
@@ -366,11 +370,12 @@ public class GestioReservesHotel {
             ArrayList<String> infoReserva = datosReserva.get(nomReserva);
             String tipusHabitacio = infoReserva.get(0);
 
+            // Texto de salida formateado
             System.out.printf("%-26s %d%n", "Codi de reserva:  ", nomReserva);
             System.out.printf("%-26s %s%n", "Tipus d'habitacio:  ", tipusHabitacio);
             System.out.println("Amb el seguents serveis: ");
             for (int i = 1; i < infoReserva.size(); i++) {
-                System.out.println(infoReserva.get(i));
+                System.out.printf("    - %s%n", infoReserva.get(i));
             }
             System.out.printf("%-26s %.2f€%n", "Preu total:", calcularPreuTotal(infoReserva));
         } else {
@@ -379,7 +384,54 @@ public class GestioReservesHotel {
     }
 
     static void obtindreReservaPerTipus() {
+        // Opció 5 — Consultar reserves per tipus
+        // Demana el tipus ( 1 / 2 / 3 ) i llista totes les reserves d'aquest tipus amb
+        // els seus detalls (codi, preu i serveis).
+        // 0 = Sortir
+        System.out.println("===== Consulta Reserves =====\n");
+        System.out.println("1 = Estandar");
+        System.out.println("2 = Suite");
+        System.out.println("3 = Deluxe");
+        System.out.println("0 = Sortir\n");
+        System.out.println("Introduixca seleccio: ");
+        int respostaMenu = sc.nextInt();
+        sc.nextLine();
+        String tipusBuscat = "";
 
+        // tipusHabitacio es String, traducimos seleccion(int) a palabras a buscar.
+        switch (respostaMenu) {
+            case 0:
+                return;
+            case 1:
+                tipusBuscat = "Estandar";
+                break;
+            case 2:
+                tipusBuscat = "Suite";
+                break;
+            case 3:
+                tipusBuscat = "Deluxe";
+                break;
+
+        }
+        // Por cada Entero que voy a llamar "codi", de los que encuentres en las
+        // claves(codigo 3 cifras) del hashmap
+        // almacena en otro Array los datos de ese codigo para luego acceder a ellos.
+        for (Integer codi : datosReserva.keySet()) {
+            ArrayList<String> infoReserva = datosReserva.get(codi);
+            // Si te coincide el tipoBuscado con la posicion 0 de Array(Tipos habitacion)
+            // Muestra toda la informacion que tenemos (codigo, tipo E itera buscando
+            // servicios)
+            if (tipusBuscat.equals(infoReserva.get(0))) {
+                System.out.printf("%-20s %d%n", "Codi de reserva: ", codi);
+                System.out.printf("%-20s %s%n", "Tipus habitacio: ", infoReserva.get(0));
+                System.out.println("Servicis: ");
+                for (int i = 1; i < infoReserva.size(); i++) {
+                    System.out.printf("    - %s%n", infoReserva.get(i));
+                }
+                System.out.printf("%-20s %.2f€%n", "Preu total: ", calcularPreuTotal(infoReserva));
+                System.out.println("\n----------------------------------\n");
+            }
+        }
     }
 
     static double calcularPreuTotal(ArrayList<String> tipusReserva) {
@@ -390,7 +442,4 @@ public class GestioReservesHotel {
         }
         return totalPreu * IVA; // Retornem el preu total amb IVA inclos.
     }
-
-    // TODO: implementa, com a mínim, aquestes funcions:
-
 }
