@@ -393,7 +393,7 @@ public class GestioReservesHotel {
         System.out.println("2 = Suite");
         System.out.println("3 = Deluxe");
         System.out.println("0 = Sortir\n");
-        System.out.println("Introduixca seleccio: ");
+        System.out.print("Introduixca seleccio: ");
         int respostaMenu = sc.nextInt();
         sc.nextLine();
         String tipusBuscat = "";
